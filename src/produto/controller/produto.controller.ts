@@ -20,8 +20,8 @@ export class ProdutoController{
 
   @Get("/genero/:genero")
   @HttpCode(HttpStatus.OK)
-  findByAllGenero(@Param("genero") genero: string): Promise<Produto[]> {
-    return this.produtoService.findByAllGenero(genero);
+  findByGenero(@Param("genero") genero: string): Promise<Produto[]> {
+    return this.produtoService.findByGenero(genero);
   }
 
    @Post()

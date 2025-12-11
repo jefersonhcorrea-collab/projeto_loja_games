@@ -8,7 +8,7 @@ import { Produto } from "../entities/produto.entity";
 export class ProdutoService{
     constructor(
         @InjectRepository(Produto)
-        private produtoRepository: Repository<Produto>
+        private produtoRepository: Repository<Produto>,
         private categoriaService: CategoriaService
     ){}
 
@@ -36,7 +36,7 @@ export class ProdutoService{
 
         return produto;
     }
-    async findByAllGenero(genero: string): Promise<Produto[]> {
+    async findByGenero(genero: string): Promise<Produto[]> {
         return await this.produtoRepository.find({
             where:{
                 genero: ILike(`%${genero}%`)

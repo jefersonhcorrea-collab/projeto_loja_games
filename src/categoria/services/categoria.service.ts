@@ -35,7 +35,7 @@ export class CategoriaService {
         return categoria;
     }
 
-    async findByAllDescricao_jogos(descricao_jogo: string): Promise<Categoria[]> {
+    async findByDescricao_jogo(descricao_jogo: string): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
             where: {
                 descricao_jogo: ILike(`%${descricao_jogo}%`)
@@ -46,8 +46,8 @@ export class CategoriaService {
         })
     }
 
-    async create(categoria: Categoria): Promise<Categoria> {
-        return await this.categoriaRepository.save(categoria);
+    async create(Categoria: Categoria): Promise<Categoria> {
+        return await this.categoriaRepository.save(Categoria);
     }
 
     async update(categoria: Categoria): Promise<Categoria> {

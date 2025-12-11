@@ -18,10 +18,10 @@ export class CategoriaController {
     return this.categoriaService.findById(id);
   }
 
-  @Get("/descricao_jogos/:descricao_jogos")
+  @Get("/descricao_jogo/:descricao_jogo")
   @HttpCode(HttpStatus.OK)
-  findAllByDescricao_jogos(@Param("descricao_jogos") descricao_jogos: string): Promise<Categoria[]> {
-    return this.categoriaService.findByAllDescricao_jogos(descricao_jogos);
+  findByDescricao_jogo(@Param("descricao_jogo") descricao_jogo: string): Promise<Categoria[]> {
+    return this.categoriaService.findByDescricao_jogo(descricao_jogo);
   }
 
   @Post()
